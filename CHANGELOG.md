@@ -27,6 +27,10 @@ release pages are not public.
   clock runs ahead no longer makes the next key rotation fail, or stop
   later devices in "Sync is paused".
 
+### Fixed
+
+- Web screen readers now announce whether a switch is on or off.
+
 ### Removed
 
 - Sync v1 (password, Argon2id, refresh tokens) and `react-native-libsodium`.

@@ -151,6 +151,19 @@ test("links a second browser through the QR fallback and syncs data to it", asyn
   // Both A and B are this browser, so both rows carry the same derived name.
   await expect(b.page.getByText(await webDeviceName(b.page))).toHaveCount(2);
 
+  // Opening and cancelling the dialog must not log out the other device.
+  // The switch exposes both checked states to assistive technology.
+  await b.page.getByRole("button", { name: "Log out", exact: true }).click();
+  const newKey = b.page.getByRole("switch", { name: "Also make a new recovery key" });
+  await expect(newKey).toBeChecked();
+  await newKey.click();
+  await expect(newKey).toHaveAttribute("aria-checked", "false");
+  await newKey.click();
+  await expect(newKey).toBeChecked();
+  await b.page.getByRole("button", { name: "Cancel", exact: true }).click();
+  await expect(newKey).toHaveCount(0);
+  await expect(b.page.getByText(await webDeviceName(b.page))).toHaveCount(2);
+
   await a.ctx.close();
   await b.ctx.close();
 });
